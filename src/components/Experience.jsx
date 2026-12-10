@@ -20,7 +20,7 @@ export function StateToggle({ checked, onChange, label }) {
 export function DemoModeSwitcher({ page, setPage }) {
   const admin = page === 'admin'
   return <div className="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center rounded-full border border-white/70 bg-[#0B192C]/95 p-1.5 text-[11px] font-bold text-white shadow-[0_16px_50px_rgba(11,25,44,.35)] backdrop-blur-xl sm:bottom-5 sm:right-5 sm:text-xs">
-    <button onClick={() => setPage('track')} className={`rounded-full px-3 py-2.5 transition active:scale-95 sm:px-4 ${!admin ? 'bg-white text-[#0B192C]' : 'text-slate-300 hover:text-white'}`}><UserRound className="mr-1 inline" size={14} /> Customer View</button>
-    <button onClick={() => setPage('admin')} className={`rounded-full px-3 py-2.5 transition active:scale-95 sm:px-4 ${admin ? 'bg-[#155EEF] text-white' : 'text-slate-300 hover:text-white'}`}><ReceiptText className="mr-1 inline" size={14} /> Rider / Admin</button>
+    <button onClick={() => setPage('track')} className={`rounded-full px-2.5 py-2 transition active:scale-95 sm:px-4 sm:py-2.5 ${!admin ? 'bg-white text-[#0B192C]' : 'text-slate-300 hover:text-white'}`}><UserRound className="sm:mr-1 inline" size={14} /><span className="hidden sm:inline"> Customer View</span><span className="sm:hidden">Customer</span></button>
+    <button onClick={() => setPage('admin')} className={`rounded-full px-2.5 py-2 transition active:scale-95 sm:px-4 sm:py-2.5 ${admin ? 'bg-[#155EEF] text-white' : 'text-slate-300 hover:text-white'}`}><ReceiptText className="sm:mr-1 inline" size={14} /><span className="hidden sm:inline"> Rider / Admin</span><span className="sm:hidden">Admin</span></button>
   </div>
 }

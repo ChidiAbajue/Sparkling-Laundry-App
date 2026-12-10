@@ -7,3 +7,4 @@
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .unlock-pop{animation:unlockPop .55s cubic-bezier(.2,.9,.3,1.25) both}@keyframes unlockPop{0%{opacity:0;transform:scale(.9)}65%{transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
 html,body,#root{max-width:100%;overflow-x:hidden}@media(max-width:640px){main{padding-bottom:8rem!important}.fixed.bottom-4.right-4{bottom:max(1rem,env(safe-area-inset-bottom))}.shadow-soft{box-shadow:0 10px 35px rgba(11,25,44,.08)}}
+@supports(padding:max(0px)){@media(max-width:640px){main{padding-bottom:max(6rem,calc(5rem + env(safe-area-inset-bottom)))!important}}}
