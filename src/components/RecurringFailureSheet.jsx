@@ -1,0 +1,10 @@
+import { useState } from 'react'
+import { AlertTriangle, X } from 'lucide-react'
+
+const reasons = ['Customer unavailable','Could not reach customer','Incorrect pickup address','Pickup quantity below minimum','Service review required']
+
+export default function RecurringFailureSheet({ onClose, onConfirm }) {
+  const [reason,setReason]=useState(reasons[0])
+  const [details,setDetails]=useState('')
+  return <div className="sheet-backdrop" onMouseDown={onClose}><section role="dialog" aria-modal="true" aria-labelledby="failure-title" onMouseDown={e=>e.stopPropagation()} className="app-sheet"><div className="sheet-grabber"/><div className="flex items-start justify-between"><div><p className="text-xs font-extrabold uppercase tracking-widest text-amber-600">Recurring pickup exception</p><h2 id="failure-title" className="mt-2 text-2xl font-extrabold">Record an unsuccessful order</h2></div><button onClick={onClose} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-full bg-slate-100"><X size={19}/></button></div><div className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-800"><AlertTriangle className="mr-2 inline" size={17}/>Three consecutive unsuccessful orders automatically pause the recurring plan.</div><label className="mt-5 block text-sm font-bold">Reason<select value={reason} onChange={e=>setReason(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3"><option>{reasons[0]}</option>{reasons.slice(1).map(item=><option key={item}>{item}</option>)}</select></label><label className="mt-4 block text-sm font-bold">Additional details<textarea value={details} onChange={e=>setDetails(e.target.value)} rows="3" className="mt-2 w-full rounded-xl border border-slate-200 p-3 font-normal" placeholder="What happened during this pickup attempt?"/></label><button onClick={()=>onConfirm(details?`${reason}: ${details}`:reason)} className="mt-5 min-h-12 w-full rounded-xl bg-amber-600 font-bold text-white">Record unsuccessful order</button></section></div>
+}
