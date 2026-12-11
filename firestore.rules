@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
-    function admin() { return signedIn() && (request.auth.token.email == 'admin@sparklinglaundry.com' || userDoc().data.isAdmin == true); }
+    function admin() { return signedIn() && (request.auth.token.email == 'admin@sparklinglaundry.com' || (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && userDoc().data.isAdmin == true)); }
     match /users/{uid} {
       allow create: if signedIn() && request.auth.uid == uid;
       allow read, update: if signedIn() && (request.auth.uid == uid || admin());
@@ -36,6 +36,14 @@ service cloud.firestore {
       allow read: if true;
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
       allow update, delete: if admin();
+    }
+    match /supportCases/{caseId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || admin());
+      allow update: if admin() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messages','status','updatedAt'])
+        && request.resource.data.messages.size() == resource.data.messages.size() + 1);
+      allow delete: if admin();
     }
   }
 }
