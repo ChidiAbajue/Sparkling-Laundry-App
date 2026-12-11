@@ -17,7 +17,7 @@ export const DEFAULT_PRICE_CATALOG = [
   ['Wash & Fold', 300, 'service'],
   ['Ironing Only', 300, 'service'],
   ['Express Laundry surcharge', 500, 'service'],
-  ['Deep Stain surcharge', 300, 'service'],
+  ['Deep Stain Treatment (per cloth)', 300, 'service'],
   ['Outside-Ifite delivery fee', 1000, 'service'],
 ].map(([name, price, type], index) => ({
   id: `rate-${index}`,
