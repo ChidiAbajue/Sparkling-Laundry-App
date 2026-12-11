@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function admin() { return signedIn() && (request.auth.token.email == 'admin@sparklinglaundry.com' || userDoc().data.isAdmin == true); }
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow read, update: if signedIn() && (request.auth.uid == uid || admin());
+      allow delete: if false;
+    }
+    match /orders/{orderId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.qty >= 5;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || admin());
+      allow update: if admin() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['payment','delivery','status','updatedAt'])
+        && ((resource.data.status == 'invoiced' && request.resource.data.status == 'processing' && request.resource.data.payment != null)
+          || (resource.data.status == 'ready' && request.resource.data.status == 'ready' && request.resource.data.delivery.status == 'requested')));
+      allow delete: if admin();
+    }
+    match /prices/{rateId} {
+      allow read: if signedIn();
+      allow write: if admin();
+    }
+    match /feedback/{feedbackId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if admin();
+    }
+  }
+}
