@@ -1,5 +1,24 @@
 import { useEffect, useState } from 'react'
 
+export function ActionTransitionOverlay({ transition }) {
+  if (!transition) return null
+  const { message, mode = 'spin' } = transition
+  return <div className={`action-transition action-transition--${mode}`} role="status" aria-live="polite">
+    <div className="action-transition__glow" />
+    <svg className="action-washer" viewBox="0 0 180 190" aria-hidden="true">
+      <rect x="20" y="8" width="140" height="166" rx="25" fill="#fff" />
+      <path d="M20 33A25 25 0 0 1 45 8h90a25 25 0 0 1 25 25v22H20Z" fill="#155EEF" />
+      <circle cx="130" cy="31" r="8" fill="#fff" /><circle cx="90" cy="112" r="52" fill="#0B192C" />
+      <circle cx="90" cy="112" r="43" fill="#DCEEFF" stroke="#155EEF" strokeWidth="5" />
+      <g className="action-washer__drum"><path d="M56 111c12-19 26-14 35-2s20 13 32-4c3 27-11 45-34 45-23 0-35-16-33-39Z" fill="#155EEF"/><path d="m65 91 21-10 15 14-20 11Z" fill="#fff"/><path d="m96 122 20-9 11 16-21 11Z" fill="#67E8F9"/></g>
+      <path className="action-check" d="m69 111 14 14 30-33" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle className="bubble b1" cx="42" cy="128" r="6" fill="#93C5FD"/><circle className="bubble b2" cx="142" cy="115" r="5" fill="#67E8F9"/>
+    </svg>
+    <div className="action-transition__sparkles">✦ <span>✦</span> ✦</div>
+    <p>{message}</p><span className="action-transition__bar" />
+  </div>
+}
+
 export default function Preloader({ onDone }) {
   const [leaving, setLeaving] = useState(false)
   useEffect(() => {
