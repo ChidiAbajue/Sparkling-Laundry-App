@@ -41,6 +41,6 @@ export default function Preloader({ onDone }) {
       <circle className="bubble b1" cx="60" cy="196" r="8" fill="#93C5FD" opacity=".6"/><circle className="bubble b2" cx="188" cy="180" r="6" fill="#67E8F9" opacity=".7"/><circle className="bubble b3" cx="71" cy="126" r="5" fill="#fff" opacity=".8"/>
       <rect x="75" y="232" width="90" height="5" rx="2.5" fill="#E2E8F0"/>
     </svg>
-    <div className="preloader-brand">SPARKLING</div><p>Stay clean, stay sparkling.</p><div className="preloader-progress"><span /></div>
+    <div className="preloader-brand">SPARKLING</div><p>Precision care for every load.</p><div className="preloader-progress"><span /></div>
   </div>
 }
