@@ -13,8 +13,11 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.qty >= 5;
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || admin());
       allow update: if admin() || (signedIn() && resource.data.uid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['payment','delivery','status','updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['payment','delivery','status','updatedAt','activityLog'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['activityLog'])
+          || request.resource.data.activityLog.size() == resource.data.activityLog.size() + 1)
         && ((resource.data.status == 'invoiced' && request.resource.data.status == 'processing' && request.resource.data.payment != null)
+          || (resource.data.status == 'invoiced' && request.resource.data.status == 'invoiced' && request.resource.data.payment.choice == 'Pay on Delivery')
           || (resource.data.status == 'ready' && request.resource.data.status == 'ready' && request.resource.data.delivery.status == 'requested')));
       allow delete: if admin();
     }
